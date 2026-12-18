@@ -1,0 +1,14 @@
+# Only source and documentation belong in this repository.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/archive.py
+!/search.py
+!/sample.py
+!/test_search.py
+!/app.js
+!/index.html
+!/style.css
+!/Start.command
+!/Start.cmd

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Takeout Search</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="kicker">Takeout Search</div>
+      <h1>Search your mail.</h1>
+      <p id="stats">Opening the local archive…</p>
+    </div>
+    <strong id="mode">On this computer</strong>
+  </header>
+  <form id="search" autocomplete="off">
+    <div class="line">
+      <input id="q" type="search" aria-label="Search mail" placeholder='Try a word, address or "exact phrase"' spellcheck="false" maxlength="500" autofocus>
+      <button class="primary" type="submit">Search</button>
+    </div>
+    <div class="filters">
+      <label>Mailbox<select id="box"><option value="">All mailboxes</option></select></label>
+      <label>From<input id="sender" placeholder="Name or email" spellcheck="false" maxlength="250"></label>
+      <label>From date<input id="after" type="date"></label>
+      <label>Through date<input id="before" type="date"></label>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="attached"> With attachments</label>
+      <label><input type="checkbox" id="receipts"> Receipts &amp; invoices</label>
+      <button id="reset" type="reset">Clear filters</button>
+    </div>
+  </form>
+  <div class="status">
+    <span role="status" id="summary"></span>
+    <span id="tip">Message text and filenames are searchable. Dates use UTC.</span>
+  </div>
+  <section class="workspace" aria-label="Mail">
+    <div class="left">
+      <div id="results" aria-label="Messages"></div>
+      <nav aria-label="Result pages"><button id="prev" disabled>Previous</button>
+        <span id="page"></span><button id="next" disabled>Next</button></nav>
+    </div>
+    <article id="detail" tabindex="-1" aria-label="Selected message">
+      <div class="blank"><h2>Choose a message to read it.</h2>
+        <p>Open a result to see the full text, save a copy or download an attachment.</p>
+      </div>
+    </article>
+  </section>
+  <footer>Read-only archive · Remote images are blocked · Stop the server with Ctrl+C in the terminal.</footer>
+</main>
+</body></html>
